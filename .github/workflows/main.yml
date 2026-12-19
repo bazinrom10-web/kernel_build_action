@@ -37,17 +37,19 @@ jobs:
 
     - name: Build Kernel
       uses: ./
-      with:
-          kernel-url: https://github.com/XayahSuSuSu/android_kernel_xiaomi_cas
-          kernel-dir: msm-4.19
-          kernel-branch: taffy
-          config: cas_defconfig
+              with:
+          kernel-url: https://github.com/crdroidandroid/android_kernel_xiaomi_sm8450
+          kernel-dir: kernel
+          kernel-branch: 17.0
+          config: gki_defconfig
           arch: arm64
-          aosp-gcc: true
+          aosp-gcc: false
           aosp-clang: true
+          aosp-clang-version: r450784d
+          android-version: 13
           ksu: true
           ksu-version: main
-          android-version: 12
-          aosp-clang-version: r383902
+          rekernel: true
           disable-lto: true
           anykernel3: true
+          
