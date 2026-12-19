@@ -49,7 +49,7 @@ jobs:
           aosp-clang-version: r383902
           ksu: true
           ksu-version: main
-          rekernel: true
+          rekernel: false
           disable-lto: true
           anykernel3: true
           
