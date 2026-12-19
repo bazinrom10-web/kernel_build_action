@@ -53,5 +53,6 @@ jobs:
           rekernel: false
           disable-lto: true
           anykernel3: true
-          merge-configs: '["fix.config"]'
+          merge-configs: '["../../fix.config"]'
+                 
           
