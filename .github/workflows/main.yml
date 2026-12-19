@@ -38,9 +38,9 @@ jobs:
       - name: Build Kernel
         uses: ./
         with:
-          kernel-url: https://github.com/crdroidandroid/android_kernel_xiaomi_sm8450
+          kernel-url: https://github.com/LineageOS/android_kernel_xiaomi_sm8450
           kernel-dir: kernel
-          kernel-branch: '17.0'
+          kernel-branch: 'lineage-24.0'
           config: gki_defconfig
           arch: arm64
           aosp-gcc: true
