@@ -35,7 +35,7 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.ref }}
       - name: Patch Dist Linker
-        run: sed -i 's/`CC=\${cmdCc}`/`CC=\${cmdCc}`, "LLVM=1", "LLVM_IAS=1"/g' dist/index.js
+        run: sed -i 's/LD=aarch64-linux-android-ld/LD=ld.lld/g' dist/index.js
       - name: Build Kernel
         uses: ./
         with:
