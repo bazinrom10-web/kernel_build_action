@@ -52,4 +52,5 @@ jobs:
           rekernel: false
           disable-lto: true
           anykernel3: true
-          
+          extra-make-args: '["LLVM=1", "LLVM_IAS=1"]'
+                 
