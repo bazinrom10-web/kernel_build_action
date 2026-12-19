@@ -159,6 +159,7 @@ export async function buildKernel(config: BuildConfig): Promise<boolean> {
 
   // Add make variable assignments (matching bash: make CC="$CMD_CC" ...)
   makeCmdArgs.push(`CC=${cmdCc}`);
+  makeCmdArgs.push('LLVM=1', 'LLVM_IAS=1');
   if (cmdCrossCompile) {
     makeCmdArgs.push(`CROSS_COMPILE=${cmdCrossCompile}`);
   }
