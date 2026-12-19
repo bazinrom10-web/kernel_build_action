@@ -43,10 +43,10 @@ jobs:
           kernel-branch: 17.0
           config: gki_defconfig
           arch: arm64
-          aosp-gcc: false
-          aosp-clang: false
-          other-clang-url: https://github.com/ZyCromerZ/Clang
-          other-clang-branch: 19.0.0git
+          aosp-gcc: true
+          aosp-clang: true
+          android-version: 12
+          aosp-clang-version: r383902
           ksu: true
           ksu-version: main
           rekernel: true
