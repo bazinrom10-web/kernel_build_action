@@ -43,7 +43,7 @@ jobs:
           kernel-branch: 17.0
           config: gki_defconfig
           arch: arm64
-          aosp-gcc: false
+          aosp-gcc: true
           aosp-clang: true
           aosp-clang-version: r450784d
           android-version: 13
