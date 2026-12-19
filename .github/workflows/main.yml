@@ -35,11 +35,6 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.ref }}
 
-      - name: Setup Clang Binutils
-        run: |
-          mkdir -p /home/runner/gcc-64/bin /home/runner/gcc-32/bin
-          ln -sf /home/runner/clang/bin/ld.lld /home/runner/gcc-64/bin/aarch64-linux-android-ld
-
       - name: Build Kernel
         uses: ./
         with:
@@ -48,7 +43,7 @@ jobs:
           kernel-branch: 'lineage-24.0'
           config: gki_defconfig
           arch: arm64
-          aosp-gcc: false
+          aosp-gcc: true
           android-version: 12
           aosp-clang: false
           other-clang-url: https://github.com/ZyCromerZ/Clang/releases/download/18.0.0-20231111-release/Clang-18.0.0-20231111.tar.gz
