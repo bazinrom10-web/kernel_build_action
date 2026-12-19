@@ -29,16 +29,16 @@ jobs:
       contents: write
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@v7
-      with:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.ref }}
 
-    - name: Build Kernel
-      uses: ./
-              with:
-          kernel-url: https://github.com/crdroidandroid/android_kernel_xiaomi_sm8450
+      - name: Build Kernel
+        uses: ./
+        with:
+          kernel-url: https://github.com
           kernel-dir: kernel
           kernel-branch: 17.0
           config: gki_defconfig
@@ -52,4 +52,3 @@ jobs:
           rekernel: true
           disable-lto: true
           anykernel3: true
-          
