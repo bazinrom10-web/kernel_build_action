@@ -38,7 +38,7 @@ jobs:
       - name: Build Kernel
         uses: ./
         with:
-          kernel-url: https://github.com
+          kernel-url: https://github.com/crdroidandroid/android_kernel_xiaomi_sm8450
           kernel-dir: kernel
           kernel-branch: 17.0
           config: gki_defconfig
