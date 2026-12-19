@@ -35,7 +35,7 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.ref }}
       - name: Patch Dist Linker
-        run: (while [ ! -f /home/runner/gcc-64/bin/aarch64-linux-android-ld ]; do sleep 1; done; [ -f /usr/lib/x86_64-linux-gnu/libxml2.so.2 ] || sudo ln -sf $(find /usr/lib /home/runner/clang -name "libxml2.so*" 2>/dev/null | head -n 1) /usr/lib/x86_64-linux-gnu/libxml2.so.2; printf '#!/bin/sh\nLD_LIBRARY_PATH=/home/runner/clang/lib:$LD_LIBRARY_PATH exec /home/runner/clang/bin/ld.lld "$@"\n' > /home/runner/gcc-64/bin/aarch64-linux-android-ld; chmod +x /home/runner/gcc-64/bin/aarch64-linux-android-ld; while [ ! -d kernel/kernel ]; do sleep 0.2; done; cp -f fix.config kernel/kernel/fix.config) &
+        run: (while [ ! -f /home/runner/gcc-64/bin/aarch64-linux-android-ld ]; do sleep 1; done; [ -f /usr/lib/x86_64-linux-gnu/libxml2.so.2 ] || sudo ln -sf $(find /usr/lib /home/runner/clang -name "libxml2.so*" 2>/dev/null | head -n 1) /usr/lib/x86_64-linux-gnu/libxml2.so.2; printf '#!/bin/sh\nLD_LIBRARY_PATH=/home/runner/clang/lib:$LD_LIBRARY_PATH exec /home/runner/clang/bin/ld.lld "$@"\n' > /home/runner/gcc-64/bin/aarch64-linux-android-ld; chmod +x /home/runner/gcc-64/bin/aarch64-linux-android-ld; while [ ! -f kernel/kernel/arch/arm64/configs/gki_defconfig ]; do sleep 0.2; done; cat fix.config >> kernel/kernel/arch/arm64/configs/gki_defconfig) &
       - name: Build Kernel
         uses: ./
         with:
@@ -53,7 +53,6 @@ jobs:
           rekernel: false
           disable-lto: true
           anykernel3: true
-          merge-configs: '["fix.config"]'
                     
                  
           
