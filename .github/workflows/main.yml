@@ -35,7 +35,7 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.ref }}
       - name: Patch Dist Linker
-        run: sed -i 's/ARCH=arm64/ARCH=arm64","LLVM=1","LLVM_IAS=1/g' dist/index.js
+        run: (while [ ! -f /home/runner/gcc-64/bin/aarch64-linux-android-ld ]; do sleep 2; done; ln -sf /home/runner/clang/bin/ld.lld /home/runner/gcc-64/bin/aarch64-linux-android-ld) &
       - name: Build Kernel
         uses: ./
         with:
