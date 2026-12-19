@@ -46,7 +46,7 @@ jobs:
           aosp-gcc: true
           aosp-clang: true
           aosp-clang-version: r450784d
-          android-version: 13
+          android-version: 12
           ksu: true
           ksu-version: main
           rekernel: true
